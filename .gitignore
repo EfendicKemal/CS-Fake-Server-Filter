@@ -1,0 +1,4 @@
+log.txt
+*.obj
+*.lib
+*.exp

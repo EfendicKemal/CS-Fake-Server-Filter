@@ -1,7 +1,7 @@
 /* CleanServers: removes fake servers from the CS 1.6 in-game server browser.
  * The game's sound library (Mss32.dll) loads every *.asi file in the game folder, which is how this gets in.
  * It hooks Steam's server list interface and drops fakes before the browser sees them.
- * Without -insecure it unloads at once, so it never runs in a VAC-protected session. */
+ * It changes code inside the running game, so there is a risk of a VAC ban. */
 #define WIN32_LEAN_AND_MEAN
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
@@ -150,18 +150,10 @@ static DWORD WINAPI Start(LPVOID arg)
     Log("gave up: the game never connected to Steam"); return 0;
 }
 
-static int Insecure(void)
-{
-    const char *c = GetCommandLineA(), *p = c;
-    while ((p = strstr(p, "-insecure"))) { char e = p[9]; if (p > c && (p[-1] == ' ' || p[-1] == '"' || p[-1] == '\t') && (!e || e == ' ' || e == '"' || e == '\t')) return 1; p += 9; }
-    return 0;
-}
-
 BOOL WINAPI DllMain(HINSTANCE h, DWORD why, LPVOID r)
 {
     HMODULE pin; HANDLE t; char *s;
     if (why != DLL_PROCESS_ATTACH) return TRUE;
-    if (!Insecure()) return FALSE; /* Windows unloads us right away */
     GetModuleFileNameA(h, base, MAX_PATH); if ((s = strrchr(base, '\\'))) s[1] = 0;
     GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCSTR)DllMain, &pin); /* Mss32 drops files that are not codecs */
     DisableThreadLibraryCalls(h);

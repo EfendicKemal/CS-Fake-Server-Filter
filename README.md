@@ -2,7 +2,7 @@
 
 I made this because the Counter-Strike 1.6 server browser is full of fake servers with made-up player counts. My filter hides them so I can find real servers again.
 
-> ⚠️ **Works on VAC-secured servers with the firewall version. Be wary of a VAC ban with the addon version.** The firewall version doesn't touch the game. The addon runs inside the game and changes how its server list works, so never use it on VAC-secured servers. I can't make promises for VAC, so use this at your own risk.
+> ⚠️ **VAC ban risk:** the addon changes how the server list works inside the running game, and VAC could treat that as a cheat. VAC bans are permanent. Use the addon at your own risk. If you don't want that risk, use the firewall version, which loads nothing into the game.
 
 ![The server browser before and after the filter](docs/comparison.png)
 
@@ -12,11 +12,17 @@ I made this because the Counter-Strike 1.6 server browser is full of fake server
 
 Get a zip from the **[latest release](https://github.com/EfendicKemal/CS-Fake-Server-Filter/releases/latest)** and drag what's inside into your `Half-Life` folder, the one with `hl.exe`.
 
-| | Firewall version | Addon version |
+| | Addon version | Firewall version |
 |---|---|---|
-| VAC-secured servers | **Works** | **Does not work** |
-| VAC ban risk | Loads nothing into the game | **Yes, be careful** |
-| Catches new fakes | No, only the 190 IPs on my list | Yes |
+| VAC ban risk | **Yes** | Loads nothing into the game |
+| Setup | Drag and drop | Drag and drop, then run one file |
+| Catches new fakes | Yes | No, only the 190 IPs on my list |
+
+### Addon version
+
+Close CS, drag `CleanServers.asi` and the `cstrike` folder into `Half-Life`, and start the game.
+
+It hides the IPs on my list, any IP with more than 40 servers, and any server claiming more than 33 slots. It also makes room for real servers that the fakes push off Steam's list. To turn it off, take `CleanServers.asi` out of the `Half-Life` folder.
 
 ### Firewall version
 
@@ -25,15 +31,6 @@ Get a zip from the **[latest release](https://github.com/EfendicKemal/CS-Fake-Se
 3. Refresh the server list in CS.
 
 It blocks the fake IPs for every program on your PC. `Undo hide.cmd` turns it off. Windows may warn you that the file came from the internet. It's plain text, so you can open it in Notepad first.
-
-### Addon version
-
-1. Close CS and drag `CleanServers.asi` and the `cstrike` folder into `Half-Life`.
-2. Add `-insecure` to the game's launch options in Steam.
-
-It also hides any IP with more than 40 servers and any server claiming more than 33 slots, and it makes room for real servers that the fakes push off Steam's list.
-
-> ⚠️ **Be careful of a VAC ban.** The addon changes how the server list works inside the game. Without `-insecure` it turns itself off, but I can't promise that VAC ignores the file. Before you play on VAC-secured servers, take `CleanServers.asi` out of the `Half-Life` folder and remove `-insecure`. Use it at your own risk.
 
 ## Did it work?
 

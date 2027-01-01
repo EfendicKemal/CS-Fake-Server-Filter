@@ -1,24 +1,24 @@
-CleanServers - hides fake servers in the CS 1.6 in-game browser
-Use ONE of these two ways.
+CS Fake Server Filter
+https://github.com/EfendicKemal/CS-Fake-Server-Filter
 
-A) FIREWALL - works with VAC servers, loads nothing into the game
-   Double-click "Hide fakes.cmd" and accept the Windows prompt. Refresh the server list in CS.
-   It blocks the IPs in blocklist.txt for every program on this PC. "Undo hide.cmd" removes the rule.
-   After editing blocklist.txt, run "Hide fakes.cmd" again.
-   It only knows the IPs in the list, and it cannot bring back real servers that fakes push off Steam's list.
+FIREWALL VERSION - works on VAC-secured servers, loads nothing into the game
+1. Drag the cstrike folder into your Half-Life folder (the one with hl.exe).
+2. Open cstrike\addons\cleanservers, double-click "Hide fakes.cmd" and click Yes.
+3. Refresh the server list in CS.
+The listed IPs are blocked for every program on your PC. "Undo hide.cmd" turns it off.
 
-B) ADDON - cleans better, but no VAC servers
-   1. Close CS. Move CleanServers.asi from this folder to the Half-Life folder (next to hl.exe).
-   2. Steam > Counter-Strike > Properties > Launch Options: add -insecure
-   3. Start CS. log.txt here should say "active".
-   It also hides any IP with more than 40 servers and servers claiming more than 33 slots, and asks Steam
-   to leave out the 16 biggest fake farms, which makes room for real servers.
-   Before playing on VAC servers, move CleanServers.asi back here and remove -insecure.
+ADDON VERSION - does NOT work on VAC-secured servers
+1. Close CS. Drag CleanServers.asi and the cstrike folder into your Half-Life folder.
+2. Steam > Counter-Strike > Properties > Launch Options: add -insecure
+3. Start CS and open Find Servers. log.txt in this folder should say "active".
+WARNING: RISK OF A VAC BAN. The addon changes how the server list works inside the game.
+Before you play on VAC-secured servers, take CleanServers.asi out of the Half-Life folder
+and remove -insecure. Use it at your own risk.
 
 LISTS (one IP per line)
-blocklist.txt  always hidden (A and B)
-allow.txt      never hidden (B only)
-exclude.txt    left out of the request to Steam (B only)
+blocklist.txt  always hidden. After editing, run "Hide fakes.cmd" again (firewall) or restart CS (addon).
+allow.txt      never hidden (addon only)
+exclude.txt    left out of the request to Steam (addon only)
 
 UNINSTALL
-Run "Undo hide.cmd", then delete CleanServers.asi and this folder.
+Firewall: run "Undo hide.cmd" first. Then delete this folder, and CleanServers.asi if you used the addon.
